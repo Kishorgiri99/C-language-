@@ -1,33 +1,46 @@
-#include<stdio.h>
+
+#include <stdio.h>
+#include <stdint.h>
 #include <inttypes.h>
-#include<stdlib.h>
-#include"string.h"
+#include <string.h>
 
-void ShowEmpInfo(Employee_s EMP);
-
-typedef struct  Employee_t
+typedef struct Employee_t
 {
     uint32_t EmpID;
-    char     EmpName[50];
-    float    EmpSal;
-   
-}Employee_s;
+    char EmpName[50];
+    float EmpSal;
+    uint8_t EmpAge;
+    char EmpDepartment[30];
 
+} Employee_s;
 
-void ShowEmpInfo(Employee_s EMP)
+void ShowEmpInfo(const Employee_s *EMP);
+
+void ShowEmpInfo(const Employee_s *EMP)
 {
-    printf("EMPLOYEE DETAILS :\n\r ID:%d\n\rNAME:%s\n\rSAL:%.2f",
-    EMP.EmpID ,EMP.EmpName,EMP.EmpSal);
+    printf("\n========== EMPLOYEE DETAILS ==========\n");
+
+    printf("Employee ID         : %" PRIu32 "\n", EMP->EmpID);
+    printf("Employee Name       : %s\n", EMP->EmpName);
+    printf("Employee Salary     : %.2f\n", EMP->EmpSal);
+    printf("Employee Age        : %u\n", EMP->EmpAge);
+    printf("Employee Department : %s\n", EMP->EmpDepartment);
+
+    printf("======================================\n");
 }
 
 Employee_s Emp1;
-int main()
+
+int main(void)
 {
     Emp1.EmpID = 100;
-    Emp1.EmpSal = 25000.00;
-    strcpy(Emp1.EmpName,"Kishor");    
-    ShowEmpInfo(Emp1);
+    Emp1.EmpSal = 25000.00f;
+    Emp1.EmpAge = 27;
 
+    strcpy(Emp1.EmpName, "Kishor");
+    strcpy(Emp1.EmpDepartment, "Embedded Systems");
+
+    ShowEmpInfo(&Emp1);
 
     return 0;
 }
